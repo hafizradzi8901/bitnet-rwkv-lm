@@ -1,0 +1,14 @@
+# 1. Extract held-out prompts (run once, ~10 sec)
+python tools/rft/extract_prompts.py
+
+# 2. Sample candidates — SLOW without Phase 5. Use --limit_prompts 50 first.
+python tools/rft/sample_candidates.py --limit_prompts 50 --n_samples 4 --max_tokens 200
+
+# 3. Score them (need: pip install sentence-transformers if you want style)
+python tools/rft/score_candidates.py
+
+# 4. Build RFT binidx
+python tools/rft/build_rft_dataset.py --top_k 2
+
+# 5. Fine-tune at low LR, separate output dir
+python tools/rft/launch_rft.py

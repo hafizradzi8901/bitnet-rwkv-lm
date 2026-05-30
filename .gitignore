@@ -1,0 +1,28 @@
+# ---- Large artifacts: NEVER commit ----
+dataset/            # ~20GB tokenized corpus + raw parquet shards
+out/                # model checkpoints (.pth), train logs
+
+# ---- Third-party reference repos (clone separately; see README Attribution) ----
+RWKV-LM-main/
+BitNet-main/
+
+# ---- Original story-style reference snippets (kept local) ----
+phase3_rft/
+PROJECT_NOTES.txt   # superseded by README.md + ENGINEERING_NOTES.md
+
+# ---- Python / build cruft ----
+__pycache__/
+*.py[cod]
+*.pth
+*.pt
+*.bin
+*.idx
+.venv/
+venv/
+
+# ---- Secrets / editors ----
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
